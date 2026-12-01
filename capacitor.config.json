@@ -1,0 +1,12 @@
+{
+  "appId": "fr.siffranito.decembre31",
+  "appName": "Décembre 31",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#F5A623"
+    }
+  }
+}

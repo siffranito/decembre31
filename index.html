@@ -103,7 +103,10 @@
   </main>
 
   <main id="settings" class="screen">
-    <button class="back" onclick="goHome()">← Retour</button><div class="eyebrow">Personnalisation</div><h1>Réglages</h1><div class="panel"><h3>Heure du journal</h3><p class="small">À partir de cette heure, le journal s'ouvrira automatiquement.</p><label class="field-label" for="journalHour">Heure de bascule</label><input id="journalHour" type="time" value="19:00"><button class="btn" onclick="saveSettings()">Enregistrer</button><p class="notice">Les données sont stockées localement dans ton navigateur. Pense à garder l'application sur le même téléphone et le même navigateur.</p><button class="btn ghost" onclick="exportData()">Exporter mes données (sauvegarde)</button></div>
+    <button class="back" onclick="goHome()">← Retour</button><div class="eyebrow">Personnalisation</div><h1>Réglages</h1><div class="panel"><h3>Heure du journal</h3><p class="small">À partir de cette heure, le journal s'ouvrira automatiquement.</p><label class="field-label" for="journalHour">Heure de bascule</label><input id="journalHour" type="time" value="19:00"><button class="btn" onclick="saveSettings()">Enregistrer</button><p class="notice">Les données sont stockées localement dans ton navigateur. Pense à garder l'application sur le même téléphone et le même navigateur.</p><button class="btn ghost" onclick="exportData()">Exporter mes données (sauvegarde)</button>
+<label class="field-label" for="backupImport">Importer une sauvegarde précédente</label>
+<input id="backupImport" type="file" accept="application/json,.json" onchange="importData(event)">
+<p class="notice">Utile pour récupérer tes journaux et tes résultats depuis la version web.</p></div>
   </main>
 </div>
 <div class="toast" id="toast"></div>
@@ -150,6 +153,16 @@ function showHistory(){let arr=Object.entries(state.days).filter(([k,d])=>k.incl
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showSettings(){$('journalHour').value=state.journalHour||'19:00';show('settings')}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decembre31-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+async function importData(event){
+ const file=event.target.files?.[0]; if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!imported || typeof imported!=='object' || !imported.days) throw new Error('Fichier invalide');
+  state={...state,...imported,days:{...state.days,...imported.days}};
+  saveState(); renderHome(); toast('Sauvegarde importée !');
+ }catch(e){toast('Impossible de lire cette sauvegarde.');}
+ event.target.value='';
+}
 function autoRoute(){let d=dayData();if(isEvening()){if(!d.done.journal)openTask('journal');else show('home')}else{let next=['push','sally','pyramid'].find(x=>!d.done[x]);if(next)openTask(next);else show('home')}}
 $('journalText').addEventListener('input',()=>{let d=dayData();d.journal=$('journalText').value;saveState()});
 window.addEventListener('beforeunload',()=>{if($('journal').classList.contains('active'))saveJournal(false)});
@@ -158,5 +171,6 @@ initAudio();renderHome();$('journalHour').value=state.journalHour||'19:00';
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 autoRoute();
 </script>
+  <script type="module" src="/src/native-notifications.js"></script>
 </body>
 </html>
