@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Ton défi personnel de décembre : pompes et journal quotidien.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Décembre 31</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111318;--panel:#1b1e26;--panel2:#242833;--line:#303541;--muted:#a2a8b5;--text:#f4f5f7;--accent:#f5a623;--green:#65d6a0;--red:#ff7777}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#20232d 0%,var(--bg) 48%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit} button{cursor:pointer;border:0}
+    .app{max-width:620px;margin:auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}
+    .brand{font-size:13px;letter-spacing:.18em;color:var(--muted);font-weight:800}.brand b{color:var(--accent)}
+    .date{font-size:13px;color:var(--muted)}
+    h1{font-size:34px;line-height:1.05;margin:6px 0 8px;letter-spacing:-.04em}
+    h2{font-size:22px;margin:0 0 8px;letter-spacing:-.02em} h3{font-size:16px;margin:0}
+    p{margin:0;color:var(--muted)} .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:800}
+    .hero{padding:22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#262a35,#191c23);box-shadow:0 16px 40px #0003}
+    .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .day-number{font-size:52px;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.06em}
+    .progress{height:7px;background:#353a46;border-radius:20px;overflow:hidden;margin:18px 0 8px}.progress>i{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .25s}
+    .small{font-size:12px;color:var(--muted)}
+    .section{margin-top:24px}.task-list{display:grid;gap:10px;margin-top:12px}
+    .task{display:flex;align-items:center;gap:13px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:17px;text-align:left;color:var(--text);width:100%;transition:.15s}
+    .task:active{transform:scale(.99)} .task.done{border-color:#326b55;background:#17251f}
+    .task-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--panel2);font-size:21px;flex:none}
+    .task.done .task-icon{background:#1f4937;color:var(--green)}
+    .task-copy{flex:1;min-width:0}.task-copy p{font-size:12px;margin-top:3px}.task-status{font-size:11px;color:var(--muted)}.task.done .task-status{color:var(--green)}
+    .screen{display:none}.screen.active{display:block}
+    .back{background:transparent;color:var(--muted);padding:8px 0;margin:0 0 12px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:16px}
+    .big-count{font-size:64px;font-weight:900;letter-spacing:-.06em;line-height:1.1;color:var(--accent);text-align:center;margin:14px 0}
+    .center{text-align:center}.btn{display:block;width:100%;padding:15px 18px;border-radius:15px;background:var(--accent);color:#171717;font-weight:850;margin-top:12px}
+    .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+    .btn:disabled{opacity:.4;cursor:not-allowed}
+    .row{display:flex;gap:10px}.row>*{flex:1}
+    .counter{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}.counter button{width:48px;height:48px;border-radius:50%;background:var(--panel2);color:var(--text);font-size:25px;border:1px solid var(--line)}
+    .counter strong{font-size:38px;min-width:45px;text-align:center}
+    .steps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:18px 0}.step{width:32px;height:32px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-size:13px;color:var(--muted)}.step.current{background:var(--accent);color:#171717;font-weight:900}.step.past{background:#24523e;color:#a6f0ca}
+    textarea{width:100%;min-height:220px;resize:vertical;background:#12151b;border:1px solid var(--line);border-radius:15px;padding:15px;color:var(--text);outline:none}textarea:focus,input:focus{border-color:var(--accent)}
+    .field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 7px}
+    input[type=file]{width:100%;color:var(--muted);font-size:13px} input[type=range]{width:100%;accent-color:var(--accent)}
+    .timer{font-size:58px;font-weight:900;text-align:center;letter-spacing:-.05em;margin:20px 0;color:var(--accent);font-variant-numeric:tabular-nums}
+    .notice{font-size:12px;color:var(--muted);margin-top:10px}
+    .nav{display:flex;gap:8px;margin-top:24px}.nav button{flex:1;background:transparent;color:var(--muted);border:1px solid var(--line);padding:11px;border-radius:13px;font-size:12px}
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}.day{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--muted);background:var(--panel)}.day.today{border-color:var(--accent);color:var(--accent);font-weight:900}.day.complete{background:#1d4434;color:var(--green);border-color:#326b55}
+    .journal-entry{padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:9px}.journal-entry strong{font-size:13px}.journal-entry p{white-space:pre-wrap;font-size:13px;margin-top:6px;color:#d4d7de}
+    .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#f4f5f7;color:#171717;padding:11px 16px;border-radius:30px;font-size:13px;font-weight:700;display:none;box-shadow:0 6px 30px #0008;z-index:5;white-space:nowrap}
+    @media(min-width:600px){.app{padding-top:20px}.hero{padding:26px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand">DÉCEMBRE <b>31</b></div><div class="date" id="headerDate"></div></header>
+
+  <main id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-top"><div><div class="eyebrow">Ton défi personnel</div><h1 id="greeting">Un jour à la fois.</h1><p id="subtitle">31 jours pour bouger et garder une trace.</p></div><div class="day-number" id="dayNumber">01</div></div>
+      <div class="progress"><i id="progressBar" style="width:0%"></i></div>
+      <div class="small" id="progressText">0 mission sur 4 terminée</div>
+    </div>
+    <section class="section"><div class="eyebrow">Tes missions du jour</div><div class="task-list" id="tasks"></div></section>
+    <div class="nav"><button onclick="showCalendar()">📅 Calendrier</button><button onclick="showHistory()">📖 Mes journaux</button><button onclick="showSettings()">⚙️ Réglages</button></div>
+  </main>
+
+  <main id="push" class="screen">
+    <button class="back" onclick="goHome()">← Retour aux missions</button><div class="eyebrow">Exercice 1 / 3</div><h1>Pompes du calendrier</h1><p>Le nombre de pompes correspond au jour de décembre.</p>
+    <div class="panel center"><div class="eyebrow">Objectif du jour</div><div class="big-count" id="pushTarget">1</div><p>pompes</p><div class="counter"><button onclick="adjustPush(-1)">−</button><strong id="pushCount">0</strong><button onclick="adjustPush(1)">+</button></div><p class="small">Compte tes répétitions, puis valide ta mission.</p><button class="btn" onclick="completeTask('push')">Valider les pompes</button></div>
+  </main>
+
+  <main id="sally" class="screen">
+    <button class="back" onclick="goHome()">← Retour aux missions</button><div class="eyebrow">Exercice 2 / 3</div><h1>Bring Sally Up</h1><p>Lance ton fichier audio et tiens aussi longtemps que possible en suivant la chanson.</p>
+    <div class="panel">
+      <div class="center"><div class="eyebrow">Temps tenu</div><div class="timer" id="sallyTimer">00:00.0</div><div class="small" id="audioStatus">Aucun fichier audio chargé.</div></div>
+      <label class="field-label" for="audioFile">Choisir ton fichier audio (MP3, M4A, WAV…)</label><input id="audioFile" type="file" accept="audio/*">
+      <audio id="audio" controls style="width:100%;margin-top:14px;display:none"></audio>
+      <div class="row"><button class="btn secondary" id="sallyStart" onclick="startSally()" disabled>Démarrer</button><button class="btn ghost" onclick="stopSally()">Arrêter</button></div>
+      <button class="btn" id="sallyValidate" onclick="completeTask('sally')" disabled>Valider mon temps</button>
+      <p class="notice">Le fichier reste enregistré sur ce téléphone dans l'application. La musique démarre uniquement après ton action.</p>
+    </div>
+  </main>
+
+  <main id="pyramid" class="screen">
+    <button class="back" onclick="goHome()">← Retour aux missions</button><div class="eyebrow">Exercice 3 / 3</div><h1>La pyramide</h1><p>Enchaîne les séries en montant puis en redescendant.</p>
+    <div class="panel center"><div class="eyebrow">Série en cours</div><div class="big-count" id="pyramidTarget">1</div><p>pompes à effectuer</p><div class="steps" id="pyramidSteps"></div><div class="small" id="pyramidProgress">Série 1 sur 11</div><button class="btn" id="pyramidNext" onclick="nextPyramid()">Série terminée ✓</button><button class="btn secondary" onclick="resetPyramid()">Recommencer</button></div>
+  </main>
+
+  <main id="journal" class="screen">
+    <button class="back" onclick="goHome()">← Retour aux missions</button><div class="eyebrow">Ton journal du soir</div><h1>Ta journée, en quelques lignes.</h1><p>Pas besoin que ce soit parfait. Écris juste ce que tu as envie de garder.</p>
+    <div class="panel"><div class="small" id="journalDate"></div><label class="field-label" for="journalText">Mon compte rendu</label><textarea id="journalText" placeholder="Aujourd'hui, il s'est passé que…&#10;&#10;J'ai appris…&#10;&#10;Je retiens…"></textarea><button class="btn" onclick="saveJournal()">Enregistrer ma journée</button><p class="notice">Ton texte est sauvegardé automatiquement sur ton téléphone quand tu quittes cette page.</p></div>
+  </main>
+
+  <main id="calendar" class="screen">
+    <button class="back" onclick="goHome()">← Retour</button><div class="eyebrow">Vue d'ensemble</div><h1>Ton mois de décembre</h1><p>Une case devient verte quand les 4 missions du jour sont terminées.</p><div class="calendar" id="calendarGrid"></div><div class="panel"><div class="eyebrow">Bilan du mois</div><h2 id="monthStats">0 / 31 jours complets</h2><p id="totalPushups">0 pompes validées au total</p></div>
+  </main>
+
+  <main id="history" class="screen">
+    <button class="back" onclick="goHome()">← Retour</button><div class="eyebrow">Tes souvenirs</div><h1>Mes journaux</h1><p>Retrouve ce que tu as écrit chaque soir.</p><div id="historyList"></div>
+  </main>
+
+  <main id="settings" class="screen">
+    <button class="back" onclick="goHome()">← Retour</button><div class="eyebrow">Personnalisation</div><h1>Réglages</h1><div class="panel"><h3>Heure du journal</h3><p class="small">À partir de cette heure, le journal s'ouvrira automatiquement.</p><label class="field-label" for="journalHour">Heure de bascule</label><input id="journalHour" type="time" value="19:00"><button class="btn" onclick="saveSettings()">Enregistrer</button><p class="notice">Les données sont stockées localement dans ton navigateur. Pense à garder l'application sur le même téléphone et le même navigateur.</p><button class="btn ghost" onclick="exportData()">Exporter mes données (sauvegarde)</button></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const DB_KEY='decembre31_v1';
+const sequence=[1,2,3,4,5,6,5,4,3,2,1];
+let state=loadState(), pushCount=0, pyramidIndex=0, sallyStartAt=0, sallyElapsed=0, timerInterval=null, audioUrl=null, audioDb=null;
+function loadState(){try{return JSON.parse(localStorage.getItem(DB_KEY))||{days:{},journalHour:'19:00'}}catch(e){return{days:{},journalHour:'19:00'}}}
+function saveState(){localStorage.setItem(DB_KEY,JSON.stringify(state))}
+function dayKey(){let d=new Date();return `${d.getFullYear()}-12-${String(d.getMonth()===11?d.getDate():1).padStart(2,'0')}`}
+function actualDay(){let d=new Date();return d.getMonth()===11?Math.min(31,d.getDate()):1}
+function dayData(){let k=dayKey();if(!state.days[k])state.days[k]={done:{push:false,sally:false,pyramid:false,journal:false},pushCount:0,sallySeconds:0,journal:''};return state.days[k]}
+function isEvening(){let [h,m]=state.journalHour.split(':').map(Number),d=new Date();return d.getHours()*60+d.getMinutes()>=h*60+m}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function goHome(){if($('journal').classList.contains('active'))saveJournal(false);show('home');renderHome()}
+function openTask(id){let d=dayData();if(id==='push'){pushCount=d.pushCount||0;$('pushTarget').textContent=actualDay();$('pushCount').textContent=pushCount}if(id==='pyramid'){renderPyramid()}if(id==='journal'){$('journalDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('journalText').value=d.journal||''}show(id)}
+function completeTask(id){let d=dayData();d.done[id]=true;if(id==='push')d.pushCount=pushCount;if(id==='sally')d.sallySeconds=sallyElapsed;if(id==='pyramid'){}saveState();toast('Mission validée !');goHome()}
+function renderHome(){
+ let d=dayData(),n=actualDay(),done=Object.values(d.done).filter(Boolean).length;
+ $('headerDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+ $('dayNumber').textContent=String(n).padStart(2,'0');$('greeting').textContent=isEvening()?'Bonsoir.':'On s’y met ?';$('subtitle').textContent=isEvening()?'Prends quelques minutes pour toi.':'Trois exercices. Un jour à la fois.';
+ $('progressBar').style.width=(done/4*100)+'%';$('progressText').textContent=`${done} mission${done>1?'s':''} sur 4 terminée${done>1?'s':''}`;
+ const items=[['push','💪','Pompes du calendrier',`${n} répétition${n>1?'s':''}`],['sally','🎵','Bring Sally Up',d.sallySeconds?`Dernier temps : ${formatTime(d.sallySeconds)}`:'Musique + chronomètre'],['pyramid','🔺','Pyramide de pompes','1 · 2 · 3 · 4 · 5 · 6 · 5 · 4 · 3 · 2 · 1'],['journal','✍️','Compte rendu du soir',d.journal?'Journal enregistré':'Écris quelques lignes']];
+ $('tasks').innerHTML=items.map(([id,ico,title,desc])=>`<button class="task ${d.done[id]?'done':''}" onclick="openTask('${id}')"><span class="task-icon">${d.done[id]?'✓':ico}</span><span class="task-copy"><h3>${title}</h3><p>${desc}</p></span><span class="task-status">${d.done[id]?'FAIT':'À FAIRE'}　›</span></button>`).join('');
+}
+function adjustPush(v){pushCount=Math.max(0,Math.min(actualDay(),pushCount+v));$('pushCount').textContent=pushCount}
+function formatTime(s){let m=Math.floor(s/60),sec=Math.floor(s%60),tenths=Math.floor((s%1)*10);return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${tenths}`}
+function updateTimer(){let elapsed=(Date.now()-sallyStartAt)/1000;sallyElapsed=elapsed;$('sallyTimer').textContent=formatTime(elapsed)}
+async function initAudio(){try{const req=indexedDB.open('decembre31_audio',1);req.onupgradeneeded=()=>req.result.createObjectStore('audio');req.onsuccess=()=>{audioDb=req.result;const tx=audioDb.transaction('audio','readonly');const get=tx.objectStore('audio').get('track');get.onsuccess=()=>{if(get.result)loadAudioBlob(get.result,'Fichier enregistré sur ce téléphone.')}}}catch(e){}}
+function loadAudioBlob(blob,label){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);$('audio').src=audioUrl;$('audio').style.display='block';$('sallyStart').disabled=false;$('audioStatus').textContent=label}
+$('audioFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;loadAudioBlob(f,`Fichier chargé : ${f.name}`);if(!audioDb){let req=indexedDB.open('decembre31_audio',1);req.onupgradeneeded=()=>req.result.createObjectStore('audio');req.onsuccess=()=>{audioDb=req.result;audioDb.transaction('audio','readwrite').objectStore('audio').put(f,'track')}}else audioDb.transaction('audio','readwrite').objectStore('audio').put(f,'track')});
+function startSally(){let a=$('audio');if(!a.src)return;stopSally();sallyElapsed=0;sallyStartAt=Date.now();$('sallyValidate').disabled=false;a.currentTime=0;a.play().catch(()=>toast('Appuie sur lecture dans le lecteur audio.'));timerInterval=setInterval(updateTimer,100);a.onended=()=>{stopSally();toast('Musique terminée !')}} 
+function stopSally(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;$('audio').pause();updateTimer()}
+function renderPyramid(){ $('pyramidTarget').textContent=sequence[pyramidIndex];$('pyramidProgress').textContent=`Série ${pyramidIndex+1} sur ${sequence.length}`;$('pyramidSteps').innerHTML=sequence.map((v,i)=>`<span class="step ${i<pyramidIndex?'past':i===pyramidIndex?'current':''}">${v}</span>`).join('');$('pyramidNext').textContent=pyramidIndex===sequence.length-1?'Terminer la pyramide ✓':'Série terminée ✓'}
+function nextPyramid(){if(pyramidIndex<sequence.length-1){pyramidIndex++;renderPyramid()}else completeTask('pyramid')}
+function resetPyramid(){pyramidIndex=0;renderPyramid()}
+function saveJournal(showToast=true){let d=dayData();d.journal=$('journalText').value.trim();if(d.journal.length>0)d.done.journal=true;saveState();if(showToast)toast('Journal enregistré.');}
+function saveSettings(){state.journalHour=$('journalHour').value||'19:00';saveState();toast('Réglage enregistré.');goHome()}
+function showCalendar(){renderCalendar();show('calendar')}
+function renderCalendar(){let grid=$('calendarGrid');grid.innerHTML='';for(let i=1;i<=31;i++){let k=`${new Date().getFullYear()}-12-${String(i).padStart(2,'0')}`,d=state.days[k],complete=d&&Object.values(d.done||{}).every(Boolean);let el=document.createElement('div');el.className='day'+(complete?' complete':'')+(i===actualDay()?' today':'');el.textContent=i;grid.appendChild(el)}let total=0,push=0;Object.entries(state.days).forEach(([k,d])=>{if(k.includes('-12-')){if(Object.values(d.done||{}).every(Boolean))total++;if(d.done?.push)push+=d.pushCount||0}});$('monthStats').textContent=`${total} / 31 jours complets`;$('totalPushups').textContent=`${push} pompes validées au total`}
+function showHistory(){let arr=Object.entries(state.days).filter(([k,d])=>k.includes('-12-')&&d.journal).sort((a,b)=>b[0].localeCompare(a[0]));$('historyList').innerHTML=arr.length?arr.map(([k,d])=>`<div class="journal-entry"><strong>${new Date(k+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</strong><p>${escapeHtml(d.journal)}</p></div>`).join(''):'<div class="panel"><p>Pas encore de journal enregistré. Le premier est à écrire ce soir !</p></div>';show('history')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showSettings(){$('journalHour').value=state.journalHour||'19:00';show('settings')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decembre31-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+function autoRoute(){let d=dayData();if(isEvening()){if(!d.done.journal)openTask('journal');else show('home')}else{let next=['push','sally','pyramid'].find(x=>!d.done[x]);if(next)openTask(next);else show('home')}}
+$('journalText').addEventListener('input',()=>{let d=dayData();d.journal=$('journalText').value;saveState()});
+window.addEventListener('beforeunload',()=>{if($('journal').classList.contains('active'))saveJournal(false)});
+$('headerDate').textContent='';
+initAudio();renderHome();$('journalHour').value=state.journalHour||'19:00';
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+autoRoute();
+</script>
+</body>
+</html>
